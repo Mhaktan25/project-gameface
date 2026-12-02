@@ -12,8 +12,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Face Landmarker Modelini Indir
         run: |
           mkdir -p Android/app/src/main/assets
@@ -29,4 +27,3 @@ jobs:
         with:
           name: Gameface-Android-APK
           path: Android/app/build/outputs/apk/debug/*.apk
-
