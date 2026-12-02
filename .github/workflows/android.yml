@@ -1,1 +1,32 @@
+name: Build Gameface APK
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Face Landmarker Modelini Indir
+        run: |
+          mkdir -p Android/app/src/main/assets
+          curl -L "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" -o Android/app/src/main/assets/face_landmarker.task
+
+      - name: APK Derle
+        working-directory: Android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gameface-Android-APK
+          path: Android/app/build/outputs/apk/debug/*.apk
 
